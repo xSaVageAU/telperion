@@ -334,6 +334,14 @@ impl GrowthSession {
         Ok((family_at, tree))
     }
 
+    /// The committed year's tree in full summer leaf, for a consumer that draws
+    /// its own geometry.
+    pub fn summer_tree(&self) -> Result<crate::tree::Tree> {
+        let season = pipeline::grow::SeasonPose::summer();
+        let (_, tree) = self.tree_at_season(season, pipeline::Detail::FULL, None)?;
+        Ok(tree)
+    }
+
     fn drawn_with_season(
         &self,
         at: f64,
